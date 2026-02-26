@@ -1,0 +1,80 @@
+.theme-container {
+  min-height: 100vh;
+  transition: all 0.3s ease;
+  background-color: #f5f5f5;
+}
+
+.nav-header {
+  background-color: #ffffff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.brand {
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-right: 20px;
+}
+
+.spacer { flex: 1 1 auto; }
+
+.nav-links {
+  display: flex;
+  gap: 10px;
+}
+
+.active-link {
+  background-color: rgba(0,0,0,0.05);
+  border-bottom: 2px solid #3f51b5;
+}
+
+/* --- Dark Mode Aesthetic --- */
+.theme-container.dark-mode {
+  background-color: #050505;
+  color: #ffffff;
+}
+
+.theme-container.dark-mode .nav-header {
+  background-color: #000000;
+  color: #ff6600;
+  border-bottom: 2px solid #ff6600;
+  box-shadow: 0 4px 15px rgba(255, 102, 0, 0.15);
+}
+
+.theme-container.dark-mode .nav-links a {
+  color: #ffffff;
+}
+
+.theme-container.dark-mode .active-link {
+  color: #ffffff;
+  background-color: #1a1a1a;
+  border-bottom: 2px solid #ff6600;
+}
+
+/* Material component overrides for Dark Mode */
+::ng-deep .theme-container.dark-mode mat-card {
+  background-color: #0f0f0f !important;
+  color: #ffffff !important;
+  border: 1px solid #333;
+}
+
+::ng-deep .theme-container.dark-mode mat-form-field .mat-mdc-text-field-wrapper,
+::ng-deep .theme-container.dark-mode .mat-mdc-form-field-focus-overlay {
+  background-color: #1a1a1a;
+}
+
+::ng-deep .theme-container.dark-mode input,
+::ng-deep .theme-container.dark-mode textarea,
+::ng-deep .theme-container.dark-mode .mat-mdc-select-value-text {
+  color: #ffffff !important;
+}
+
+::ng-deep .theme-container.dark-mode mat-label {
+  color: #aaaaaa !important;
+}
+
+::ng-deep .theme-container.dark-mode .mat-step-text-label {
+  color: #ffffff !important;
+}

@@ -1,0 +1,17 @@
+<div [class.dark-mode]="isDarkMode" class="theme-container">
+  <mat-toolbar class="nav-header">
+    <span class="brand">CZ Portals</span>
+    <div class="nav-links">
+      <a mat-button routerLink="/register" routerLinkActive="active-link">Registration</a>
+      <a mat-button routerLink="/bootcamp" routerLinkActive="active-link">Bootcamp App</a>
+    </div>
+    <span class="spacer"></span>
+    <mat-slide-toggle [checked]="isDarkMode" (change)="toggleTheme()">
+      {{ isDarkMode ? 'Dark' : 'Light' }} Mode
+    </mat-slide-toggle>
+  </mat-toolbar>
+
+  <main class="content-wrapper">
+    <router-outlet></router-outlet>
+  </main>
+</div>

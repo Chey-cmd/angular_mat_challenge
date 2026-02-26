@@ -1,0 +1,102 @@
+<div class="page-container">
+  <div class="form-section">
+    <mat-card class="registration-card">
+      <h1>Create an Account</h1>
+
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="outline">
+          <mat-label>Full Name</mat-label>
+          <input matInput formControlName="name" placeholder="Enter your name">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Email Address</mat-label>
+          <input matInput formControlName="email" type="email" placeholder="email@example.com">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Password</mat-label>
+          <input matInput formControlName="password" type="password" placeholder="Create a password">
+          <mat-error *ngIf="registerForm.get('password')?.hasError('pattern')">
+            Alphanumeric, 8+ chars, must start with a letter.
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Gender</mat-label>
+          <mat-select formControlName="gender">
+            <mat-option value="Male">Male</mat-option>
+            <mat-option value="Female">Female</mat-option>
+            <mat-option value="Other">Other</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Birth Date</mat-label>
+          <input matInput [matDatepicker]="picker" formControlName="birthDate" [max]="maxDate" placeholder="MM/DD/YYYY">
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+          <mat-error *ngIf="registerForm.get('birthDate')?.hasError('matDatepickerMax')">
+            You must be born in 2006 or earlier.
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Address</mat-label>
+          <textarea matInput formControlName="address" rows="2" placeholder="Enter full address"></textarea>
+        </mat-form-field>
+
+        <div class="custom-field-group">
+          <label class="group-label">Primary Role</label>
+          <mat-radio-group formControlName="role">
+            <mat-radio-button value="Frontend">Frontend</mat-radio-button>
+            <mat-radio-button value="Backend">Backend</mat-radio-button>
+            <mat-radio-button value="Fullstack">Fullstack</mat-radio-button>
+          </mat-radio-group>
+        </div>
+
+        <div class="slider-group">
+          <label class="slider-label">Angular Skill Level: {{skillSlider.value}}/10</label>
+          <mat-slider min="1" max="10" step="1" discrete>
+            <input matSliderThumb formControlName="angularSkill" #skillSlider>
+          </mat-slider>
+        </div>
+
+        <div class="toggle-group">
+          <mat-slide-toggle formControlName="newsletter">
+            Subscribe to Developer Newsletter
+          </mat-slide-toggle>
+        </div>
+
+        <div class="checkbox-group">
+          <mat-checkbox formControlName="terms">
+            I agree to the Terms and Conditions
+          </mat-checkbox>
+        </div>
+
+        <button mat-raised-button color="primary" type="submit" [disabled]="!registerForm.valid">
+          Register
+        </button>
+      </form>
+    </mat-card>
+  </div>
+
+  <div class="display-section" *ngIf="registrations.length > 0">
+    <h2>Recent Registrations</h2>
+    <div class="registrations-list">
+      @for (user of registrations; track $index) {
+        <mat-card class="user-card">
+          <mat-card-header>
+            <mat-card-title>{{ user.name }}</mat-card-title>
+            <mat-card-subtitle>{{ user.role }} Developer</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <p><strong>Email:</strong> {{ user.email }}</p>
+            <p><strong>DOB:</strong> {{ user.birthDate | date:'mediumDate' }}</p>
+            <p><strong>Angular Skill:</strong> {{ user.angularSkill }}/10</p>
+          </mat-card-content>
+        </mat-card>
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,60 @@
+.page-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px;
+  padding: 50px 20px;
+  box-sizing: border-box;
+}
+
+.form-section {
+  flex: 1 1 450px;
+  max-width: 500px;
+}
+
+.display-section {
+  flex: 1 1 400px;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+}
+
+.bootcamp-card {
+  width: 100%;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+h1, h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-weight: 500;
+}
+
+mat-form-field {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.stepper-actions {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+.applications-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.user-card {
+  border-left: 6px solid #ff6600;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding-bottom: 10px;
+}
+
+.user-card mat-card-title { font-size: 1.1rem; font-weight: 500; }
+.user-card p { margin: 6px 0; font-size: 14px; line-height: 1.4; }

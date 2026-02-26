@@ -1,0 +1,74 @@
+<div class="page-container">
+
+  <div class="form-section">
+    <mat-card class="bootcamp-card">
+      <h1>Cybersecurity Bootcamp Application</h1>
+
+      <mat-stepper orientation="vertical" #stepper>
+        <mat-step [stepControl]="identityForm">
+          <form [formGroup]="identityForm">
+            <ng-template matStepLabel>Operator Identity</ng-template>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Alias / Callsign</mat-label>
+              <input matInput formControlName="callsign" placeholder="Ex. Ghost">
+            </mat-form-field>
+
+            <div class="stepper-actions">
+              <button mat-raised-button color="primary" matStepperNext>Next Phase</button>
+            </div>
+          </form>
+        </mat-step>
+
+        <mat-step [stepControl]="techForm">
+          <form [formGroup]="techForm">
+            <ng-template matStepLabel>Technical Clearance</ng-template>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Preferred Linux Distro</mat-label>
+              <input matInput formControlName="distro"
+                     matTooltip="e.g., Kali, Parrot, Ubuntu"
+                     matTooltipPosition="right">
+            </mat-form-field>
+
+            <div class="stepper-actions">
+              <button mat-button matStepperPrevious>Back</button>
+              <button mat-raised-button color="primary" matStepperNext>Review</button>
+            </div>
+          </form>
+        </mat-step>
+
+        <mat-step>
+          <ng-template matStepLabel>Initialization</ng-template>
+          <p>Application ready for deployment.</p>
+          <div class="stepper-actions">
+            <button mat-button matStepperPrevious>Back</button>
+            <button mat-raised-button color="warn" (click)="stepper.reset()">Abort</button>
+            <button mat-raised-button color="primary" (click)="onSubmit()" style="margin-left: 8px;">Transmit</button>
+          </div>
+        </mat-step>
+      </mat-stepper>
+
+    </mat-card>
+  </div>
+
+  <div class="display-section" *ngIf="applications.length > 0">
+    <h2>Active Transmissions</h2>
+
+    <div class="applications-list">
+      @for (app of applications; track $index) {
+        <mat-card class="user-card">
+          <mat-card-header>
+            <mat-card-title>Callsign: {{ app.callsign }}</mat-card-title>
+            <mat-card-subtitle>Status: Deployed</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <p><strong>System/Distro:</strong> {{ app.distro }}</p>
+            <p><strong>Timestamp:</strong> {{ app.timestamp | date:'mediumTime' }}</p>
+          </mat-card-content>
+        </mat-card>
+      }
+    </div>
+  </div>
+
+</div>
